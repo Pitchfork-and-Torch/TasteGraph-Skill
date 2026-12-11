@@ -4,7 +4,9 @@ Interactive Three.js decision-weight wheel for TasteGraph (public product chrome
 
 **Cadence:** rebuild/redeploy only on milestones, structural reweight, or explicit "update the pie" - not after every private love batch. Private graph stays offline.
 
-**Last public pie refresh:** graph **1.3.15** - Wheel + Grid toggle; full public-art ingest stills archive.
+**Product stamp:** 1.3.16 (see `VERSION`).
+
+**Last public pie refresh:** graph **1.3.15** - Wheel + Grid toggle; full public-art ingest stills archive. Pie stills were not replaced in 1.3.16.
 
 ## Source links (standing - non-negotiable)
 

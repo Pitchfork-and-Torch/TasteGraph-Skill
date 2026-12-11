@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://tastegraph.jonbailey.xyz/"><img src="https://img.shields.io/badge/live-tastegraph.jonbailey.xyz-7c5cff" alt="Live" /></a>
-  <a href="https://github.com/Pitchfork-and-Torch/TasteGraph-Skill/releases/tag/v1.3.15"><img src="https://img.shields.io/badge/version-1.3.15-7c5cff" alt="Version 1.3.15" /></a>
+  <a href="https://github.com/Pitchfork-and-Torch/TasteGraph-Skill/releases/tag/v1.3.16"><img src="https://img.shields.io/badge/version-1.3.16-7c5cff" alt="Version 1.3.16" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
   <a href="https://github.com/Pitchfork-and-Torch/TasteGraph-Skill/releases/latest"><img src="https://img.shields.io/github/v/release/Pitchfork-and-Torch/TasteGraph-Skill?label=release" alt="Release" /></a>
 </p>
@@ -107,7 +107,7 @@ python skill/tastegraph/scripts/render_dashboard_html.py examples/sample-tastegr
 
 ## Live site
 
-Public product chrome on Cloudflare Pages, version **1.3.15** (see `VERSION`):
+Public product chrome on Cloudflare Pages, version **1.3.16** (see `VERSION`):
 
 - Site: https://tastegraph.jonbailey.xyz/
 - Wheel: https://tastegraph.jonbailey.xyz/wheel/
@@ -130,7 +130,7 @@ Mark language: gold constellation graph on charcoal - one hero node, living edge
 
 ```text
 TasteGraph-Skill/
-  VERSION                    # public site / wheel stamp (1.3.15)
+  VERSION                    # public site / wheel stamp (1.3.16)
   README.md
   LICENSE
   CONTRIBUTING.md
