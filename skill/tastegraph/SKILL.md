@@ -51,7 +51,7 @@ Operate a **local-first** personal TasteGraph: structured preference graph for a
 3. Prefer **user-owned files** on disk. Do not upload full private graph contents to third parties unless the user explicitly asks.
 4. Skill sample graphs stay **synthetic**. Live public pie may use real public posts with credit (see below).
 
-## Public pie source links (standing - Knock product)
+## Public pie source links (standing)
 
 When updating the **public** decision wheel (`tastegraph.jonbailey.xyz/wheel/`, code under `tastegraph-skill/site/wheel-app`):
 

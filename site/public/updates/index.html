@@ -16,12 +16,18 @@
   <meta property="og:title" content="TasteGraph updates" />
   <meta property="og:description" content="Public changelog for the TasteGraph wheel and product site." />
   <meta property="og:url" content="https://tastegraph.jonbailey.xyz/updates/" />
-  <meta property="og:image" content="https://tastegraph.jonbailey.xyz/og.jpg?v=1.3.15" />
+  <meta property="og:image" content="https://tastegraph.jonbailey.xyz/og.jpg?v=1.3.16" />
+  <meta property="og:image:secure_url" content="https://tastegraph.jonbailey.xyz/og.jpg?v=1.3.16" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="TasteGraph gold constellation mark on charcoal" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="TasteGraph updates" />
   <meta name="twitter:description" content="Public changelog for the TasteGraph wheel and product site." />
-  <meta name="twitter:image" content="https://tastegraph.jonbailey.xyz/og.jpg?v=1.3.15" />
+  <meta name="twitter:image" content="https://tastegraph.jonbailey.xyz/og.jpg?v=1.3.16" />
+  <meta name="twitter:image:alt" content="TasteGraph gold constellation mark on charcoal" />
 
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&f[]=clash-display@500,600&display=swap" rel="stylesheet" />
@@ -31,7 +37,7 @@
       --panel: #12141a;
       --ink: #ece8e1;
       --muted: #9a948a;
-      --faint: #5c574f;
+      --faint: #8a847c;
       --gold: #d4a85a;
       --line: #2a2d36;
     }
@@ -113,9 +119,29 @@
       color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 12px 20px;
     }
     footer a { color: var(--gold); }
+    a:focus-visible {
+      outline: 2px solid #f0e0b8;
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute;
+      left: 16px;
+      top: 12px;
+      z-index: 5;
+      padding: 8px 12px;
+      background: var(--gold);
+      color: #12100a;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      border-radius: 8px;
+      transform: translateY(-160%);
+    }
+    .skip:focus { transform: none; }
   </style>
 </head>
 <body>
+  <a class="skip" href="#content">Skip to content</a>
   <div class="wrap">
     <nav class="nav" aria-label="Site">
       <a href="/">Home</a>
@@ -128,7 +154,7 @@
     </nav>
 
     <p class="kicker">Public product log</p>
-    <h1>TasteGraph updates</h1>
+    <h1 id="content">TasteGraph updates</h1>
     <p class="lede">
       What changed on the public site and decision wheel. Newest first.
       Machine-readable twin: <a href="/updates/log.json" style="color:var(--gold)">log.json</a>.
@@ -141,6 +167,28 @@
     </p>
 
     <div class="log" id="log">
+      <article id="v1-3-16">
+        <div class="meta">
+          <time datetime="2026-12-10">2026-12-10</time>
+          <span class="ver">1.3.16</span>
+          <span class="tag">a11y</span>
+          <span class="tag">privacy</span>
+        </div>
+        <h2>Clearer text, keyboard focus, and a stricter privacy check</h2>
+        <p>
+          Secondary text on the site is lighter so dates, hints, and the wheel footer
+          stay readable. Links show a visible focus ring. The landing page stays
+          visible if scripts are off. The local validator now flags Windows user paths.
+        </p>
+        <ul>
+          <li>Secondary color meets a 4.5:1 contrast target on the dark panels</li>
+          <li>Wheel home control has an accessible name</li>
+          <li>Wheel and updates pages include image size and alt text for link previews</li>
+          <li>Pie stills are unchanged from 1.3.15</li>
+        </ul>
+        <p><a href="/wheel/">Open the wheel</a> · <a href="/">Home</a></p>
+      </article>
+
       <article id="v1-3-15">
         <div class="meta">
           <time datetime="2026-09-02">2026-09-02</time>
@@ -501,7 +549,7 @@
     </div>
 
     <footer>
-      <span>v1.3.15 | MIT</span>
+      <span>v1.3.16 | MIT</span>
       <a href="/">Home</a>
       <a href="/wheel/">Wheel</a>
       <a href="/updates/log.json">log.json</a>

@@ -281,4 +281,4 @@ export function totalDegrees() {
   return SLICES.reduce((s, x) => s + x.deg, 0);
 }
 
-export const GRAPH_PUBLIC_VERSION = "1.3.15";
+export const GRAPH_PUBLIC_VERSION = "1.3.16";

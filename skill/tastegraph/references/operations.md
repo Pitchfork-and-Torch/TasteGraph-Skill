@@ -86,7 +86,7 @@ Do **not** run multi-line `powershell -NoProfile -NonInteractive -Command "..."`
 Use the on-disk script from this repo (repo-relative; do not paste home paths):
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\ship-verify.ps1 -Version 1.3.15
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\ship-verify.ps1 -Version 1.3.16
 # optional: -WriteCachebust
 ```
 

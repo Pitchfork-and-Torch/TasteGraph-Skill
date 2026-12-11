@@ -17,8 +17,8 @@
   <meta property="og:title" content="TasteGraph - Living personal taste graph" />
   <meta property="og:description" content="Local-first structured preference graph for aesthetic, creative, design, and cultural taste. Explore the interactive decision wheel." />
   <meta property="og:url" content="https://tastegraph.jonbailey.xyz/" />
-  <meta property="og:image" content="https://tastegraph.jonbailey.xyz/og.jpg?v=1.3.15" />
-  <meta property="og:image:secure_url" content="https://tastegraph.jonbailey.xyz/og.jpg?v=1.3.15" />
+  <meta property="og:image" content="https://tastegraph.jonbailey.xyz/og.jpg?v=1.3.16" />
+  <meta property="og:image:secure_url" content="https://tastegraph.jonbailey.xyz/og.jpg?v=1.3.16" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -29,7 +29,7 @@
   <meta name="twitter:creator" content="@suddenlyjon" />
   <meta name="twitter:title" content="TasteGraph - Living personal taste graph" />
   <meta name="twitter:description" content="Local-first structured preference graph. Explore the interactive 3D decision wheel." />
-  <meta name="twitter:image" content="https://tastegraph.jonbailey.xyz/og.jpg?v=1.3.15" />
+  <meta name="twitter:image" content="https://tastegraph.jonbailey.xyz/og.jpg?v=1.3.16" />
   <meta name="twitter:image:alt" content="TasteGraph gold constellation mark on charcoal" />
 
   <script type="application/ld+json">
@@ -39,9 +39,9 @@
     "name": "TasteGraph",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Any",
-    "softwareVersion": "1.3.15",
+    "softwareVersion": "1.3.16",
     "url": "https://tastegraph.jonbailey.xyz/",
-    "image": "https://tastegraph.jonbailey.xyz/og.jpg?v=1.3.15",
+    "image": "https://tastegraph.jonbailey.xyz/og.jpg?v=1.3.16",
     "description": "Local-first personal taste graph with interactive 3D decision wheel.",
     "license": "https://opensource.org/licenses/MIT",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -57,7 +57,7 @@
       --panel: #12141a;
       --ink: #ece8e1;
       --muted: #9a948a;
-      --faint: #5c574f;
+      --faint: #8a847c;
       --gold: #d4a85a;
       --gold-soft: rgba(212, 168, 90, 0.14);
       --line: #2a2d36;
@@ -483,6 +483,28 @@
     }
     footer a:hover { color: #f0e0b8; }
 
+    a:focus-visible {
+      outline: 2px solid #f0e0b8;
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute;
+      left: 16px;
+      top: 12px;
+      z-index: 5;
+      padding: 8px 12px;
+      background: var(--gold);
+      color: #12100a;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      border-radius: 8px;
+      transform: translateY(-160%);
+    }
+    .skip:focus {
+      transform: none;
+    }
+
     @media (max-width: 860px) {
       .grid { grid-template-columns: 1fr 1fr; }
       .feature { grid-template-columns: 1fr; }
@@ -499,8 +521,12 @@
       .fx-aurora { animation: none; }
     }
   </style>
+  <noscript>
+    <style>.reveal { opacity: 1; transform: none; }</style>
+  </noscript>
 </head>
 <body>
+  <a class="skip" href="#content">Skip to content</a>
   <div class="fx-root" aria-hidden="true">
     <div class="fx-aurora" id="aurora"></div>
     <canvas id="stars"></canvas>
@@ -528,7 +554,7 @@
     <p class="kicker reveal d1" style="color:var(--gold);font-size:12px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;margin-bottom:12px;">
       Living preference graph
     </p>
-    <h1 class="reveal d1">A living graph of what you <span class="glow-word">love</span> - and what you refuse.</h1>
+    <h1 id="content" class="reveal d1">A living graph of what you <span class="glow-word">love</span> - and what you refuse.</h1>
     <p class="lede reveal d2">
       Build a structured, versioned personal TasteGraph from images and feedback.
       Export system prompts for image models. Explore the interactive decision wheel.
@@ -561,7 +587,7 @@
         <p>
           Exact arcs for each taste register. Hover a slice to lift it, read the meaning,
           and browse real stills with links to public X sources. Full contributing catalog
-          in a collapsible panel. Graph 1.3.15.
+          in a collapsible panel. Graph 1.3.16.
         </p>
         <a class="btn primary" href="/wheel/">Open wheel <span class="arrow" aria-hidden="true">→</span></a>
       </div>
@@ -605,7 +631,7 @@
     </div>
 
     <footer class="reveal d6">
-      <span>v1.3.15 | MIT</span>
+      <span>v1.3.16 | MIT</span>
       <a href="/wheel/">Wheel</a>
       <a href="/updates/">Updates</a>
       <a href="/updates/log.json">log.json</a>

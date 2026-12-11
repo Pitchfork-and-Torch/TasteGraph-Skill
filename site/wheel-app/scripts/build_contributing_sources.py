@@ -3,11 +3,19 @@
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]  # tastegraph-skill
+SLICES_JS = Path(__file__).resolve().parents[1] / "src" / "slices.js"
 EVIDENCE = Path.home() / ".grok" / "meta-collab-os" / "references" / "evidence-map.json"
+
+
+def graph_version() -> str:
+    text = SLICES_JS.read_text(encoding="utf-8")
+    match = re.search(r'GRAPH_PUBLIC_VERSION\s*=\s*"([^"]+)"', text)
+    return match.group(1) if match else "1.0.0"
 
 # Kali Things dump (status IDs from screenshots / harvest). Public only.
 # handle, post_id, kind, title, registers, nodes, priority (0=P0 .. 3=ambient)
@@ -249,7 +257,7 @@ def main() -> None:
 
     out = {
         "schema": "tastegraph-contributing-sources-v1",
-        "graph_version": "1.3.15",
+        "graph_version": graph_version(),
         "updated": "2026-09-02",
         "policy": (
             "Public handles + post URLs only. Every art/image/video/craft post that informed "

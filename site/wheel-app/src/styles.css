@@ -4,7 +4,7 @@
   --panel-border: #252833;
   --ink: #ece8e1;
   --muted: #9a948a;
-  --faint: #5c574f;
+  --faint: #8a847c;
   --gold: #d4a85a;
   --gold-dim: rgba(212, 168, 90, 0.18);
   --line: #1e212b;
@@ -167,6 +167,14 @@ h1 {
 .nav a:hover {
   color: var(--gold);
   border-color: var(--gold-dim);
+}
+
+.home:focus-visible,
+.nav a:focus-visible,
+.foot a:focus-visible {
+  outline: 2px solid #f0e0b8;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .topbar-end {

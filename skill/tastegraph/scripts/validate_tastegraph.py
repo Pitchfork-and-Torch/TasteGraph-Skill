@@ -16,8 +16,8 @@ except ImportError:  # pragma: no cover
 
 PII_PATTERNS = [
     (re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), "email-like string"),
-    (re.compile(r"C:\\\\Users\\\\[^\\s\"']+", re.I), "Windows user path"),
-    (re.compile(r"/Users/[^/\s\"']+/"), "macOS user path"),
+    (re.compile(r"[A-Za-z]:\\Users\\[^\s\"']+|[A-Za-z]:/Users/[^\s\"']+", re.I), "Windows user path"),
+    (re.compile(r"(?<![A-Za-z]:)/Users/[^/\s\"']+/"), "macOS user path"),
     (re.compile(r"\b\d{3}[-.]?\d{3}[-.]?\d{4}\b"), "phone-like string"),
 ]
 
