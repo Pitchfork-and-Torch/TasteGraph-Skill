@@ -6,13 +6,18 @@
   <title>Updates - TasteGraph</title>
   <meta name="description" content="Public update log for TasteGraph product site and decision wheel. Graph versions, wheel refreshes, and source-link practice." />
   <meta name="theme-color" content="#0b0c0f" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://tastegraph.jonbailey.xyz/updates/" />
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="alternate" type="application/json" href="/updates/log.json" title="TasteGraph update log JSON" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="TasteGraph" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="TasteGraph updates" />
   <meta property="og:description" content="Public changelog for the TasteGraph wheel and product site." />
   <meta property="og:url" content="https://tastegraph.jonbailey.xyz/updates/" />
@@ -24,104 +29,157 @@
   <meta property="og:image:alt" content="TasteGraph gold constellation mark on charcoal" />
 
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@suddenlyjon" />
+  <meta name="twitter:creator" content="@suddenlyjon" />
   <meta name="twitter:title" content="TasteGraph updates" />
   <meta name="twitter:description" content="Public changelog for the TasteGraph wheel and product site." />
   <meta name="twitter:image" content="https://tastegraph.jonbailey.xyz/og.jpg?v=1.3.16" />
   <meta name="twitter:image:alt" content="TasteGraph gold constellation mark on charcoal" />
 
   <link rel="preconnect" href="https://api.fontshare.com" />
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&f[]=clash-display@500,600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <!-- One family per request: a combined request only returns the first family. -->
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" rel="stylesheet" />
   <style>
     :root {
+      color-scheme: dark;
       --bg: #0b0c0f;
       --panel: #12141a;
       --ink: #ece8e1;
       --muted: #9a948a;
       --faint: #8a847c;
       --gold: #d4a85a;
+      --gold-bright: #f0e0b8;
+      --on-gold: #12100a;
       --line: #2a2d36;
+      --display: "Clash Display", "Satoshi", ui-sans-serif, system-ui, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-padding-top: 24px;
+    }
     body {
       font-family: "Satoshi", ui-sans-serif, system-ui, sans-serif;
       background:
         radial-gradient(ellipse 70% 45% at 20% 0%, rgba(212,168,90,0.08), transparent 50%),
         var(--bg);
+      background-repeat: no-repeat;
       color: var(--ink);
       line-height: 1.55;
       min-height: 100vh;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+    ::selection { background: rgba(212, 168, 90, 0.34); color: #fff; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; }
     .nav {
-      display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center;
-      margin-bottom: 36px; font-size: 14px;
+      display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: center;
+      margin-bottom: 40px; font-size: 14px;
     }
-    .nav a { color: var(--gold); text-decoration: none; font-weight: 600; }
-    .nav a:hover { text-decoration: underline; }
+    .nav a, .nav .here { display: inline-flex; align-items: center; min-height: 40px; }
+    .nav a { color: var(--gold); text-decoration: none; font-weight: 700; }
+    .nav .here { color: var(--muted); font-weight: 500; }
     .nav .sep { color: var(--line); }
     .kicker {
       font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--gold); font-weight: 700; margin-bottom: 10px;
+      color: var(--gold); font-weight: 700; margin-bottom: 12px;
     }
     h1 {
-      font-family: "Clash Display", "Satoshi", sans-serif;
-      font-size: clamp(28px, 4.5vw, 40px); letter-spacing: -0.03em;
-      line-height: 1.1; margin-bottom: 12px;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(30px, 5vw, 42px); letter-spacing: -0.01em; word-spacing: 0.08em;
+      line-height: 1.1; margin-bottom: 14px;
+      text-wrap: balance;
     }
-    .lede { color: var(--muted); font-size: 16px; max-width: 54ch; margin-bottom: 32px; }
+    main:focus { outline: none; }
+    .lede { color: var(--muted); font-size: 17px; max-width: 54ch; margin-bottom: 28px; text-wrap: pretty; }
+    .lede a, article a, .site-footer a {
+      color: var(--gold);
+      text-decoration-color: rgba(212,168,90,0.45);
+      text-underline-offset: 3px;
+    }
     .note {
       background: var(--panel); border: 1px solid var(--line);
       border-radius: 12px; padding: 14px 16px; color: var(--muted);
-      font-size: 13.5px; margin-bottom: 36px;
+      font-size: 14px; margin-bottom: 36px;
     }
-    .note strong { color: var(--ink); font-weight: 600; }
-    .log { display: flex; flex-direction: column; gap: 22px; }
+    .note strong, article strong { color: var(--ink); font-weight: 700; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      color: var(--ink);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1px 5px;
+      overflow-wrap: anywhere;
+    }
+    .log { display: flex; flex-direction: column; gap: 20px; }
     article {
       background: var(--panel); border: 1px solid var(--line);
-      border-radius: 16px; padding: 22px 22px 20px;
+      border-radius: 16px; padding: 24px 24px 22px;
       position: relative;
+      scroll-margin-top: 24px;
+      transition: border-color 0.2s ease;
     }
     article::before {
       content: "";
-      position: absolute; left: 0; top: 22px; bottom: 22px; width: 3px;
+      position: absolute; left: -1px; top: 24px; bottom: 24px; width: 3px;
       border-radius: 0 3px 3px 0; background: var(--gold); opacity: 0.85;
     }
+    /* Highlight the entry a deep link points at, e.g. /updates/#v1-3-16 */
+    article:target { border-color: rgba(212,168,90,0.55); }
     .meta {
-      display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
-      margin-bottom: 10px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin-bottom: 12px;
     }
     time {
-      font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
-      color: var(--faint); font-weight: 700;
+      font-size: 12px; letter-spacing: 0.06em;
+      color: var(--faint); font-weight: 700; margin-right: 4px;
+      font-variant-numeric: tabular-nums;
     }
     .ver {
       font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: #12100a; background: var(--gold);
+      color: var(--on-gold); background: var(--gold);
       padding: 3px 8px; border-radius: 999px;
+      font-variant-numeric: tabular-nums;
     }
     .tag {
-      font-size: 11px; font-weight: 600; color: var(--muted);
-      border: 1px solid var(--line); padding: 3px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 500; color: var(--muted);
+      border: 1px solid var(--line); padding: 2px 8px; border-radius: 999px;
     }
     article h2 {
-      font-family: "Clash Display", sans-serif;
-      font-size: 20px; letter-spacing: -0.02em; margin-bottom: 10px;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 21px; line-height: 1.2; word-spacing: 0.06em; margin-bottom: 10px;
+      text-wrap: balance;
     }
-    article p { color: var(--muted); font-size: 14.5px; margin-bottom: 10px; }
+    article p { color: var(--muted); font-size: 15px; margin-bottom: 10px; }
     article p:last-child { margin-bottom: 0; }
     article ul {
-      margin: 8px 0 0 1.1em; color: var(--muted); font-size: 14.5px;
+      margin: 10px 0 12px 1.15em; color: var(--muted); font-size: 15px;
     }
-    article li { margin-bottom: 6px; }
-    article a { color: var(--gold); }
-    footer {
+    article ul:last-child { margin-bottom: 0; }
+    article li { margin-bottom: 6px; padding-left: 2px; }
+    article li::marker { color: var(--gold); }
+    .site-footer {
       margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
-      color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 12px 20px;
+      color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap;
+      align-items: center; gap: 4px 20px;
     }
-    footer a { color: var(--gold); }
-    a:focus-visible {
-      outline: 2px solid #f0e0b8;
+    .site-footer a { text-decoration: none; padding: 6px 0; }
+    @media (hover: hover) {
+      .nav a:hover, .site-footer a:hover { color: var(--gold-bright); }
+      .lede a:hover, article a:hover { color: var(--gold-bright); text-decoration-color: currentColor; }
+    }
+    :focus-visible {
+      outline: 2px solid var(--gold-bright);
       outline-offset: 3px;
+      border-radius: 3px;
     }
     .skip {
       position: absolute;
@@ -130,7 +188,7 @@
       z-index: 5;
       padding: 8px 12px;
       background: var(--gold);
-      color: #12100a;
+      color: var(--on-gold);
       font-weight: 700;
       font-size: 14px;
       text-decoration: none;
@@ -138,26 +196,43 @@
       transform: translateY(-160%);
     }
     .skip:focus { transform: none; }
+    @media (max-width: 560px) {
+      .wrap { padding: 24px 20px 64px; }
+      .nav { margin-bottom: 32px; }
+      .nav a, .nav .here { min-height: 44px; }
+      article { padding: 20px 18px 18px 20px; }
+      article::before { top: 20px; bottom: 20px; }
+      .site-footer a { padding: 10px 0; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
   </style>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <div class="wrap">
-    <nav class="nav" aria-label="Site">
-      <a href="/">Home</a>
-      <span class="sep" aria-hidden="true">/</span>
-      <a href="/wheel/">Wheel</a>
-      <span class="sep" aria-hidden="true">/</span>
-      <span style="color:var(--muted)">Updates</span>
-      <span class="sep" aria-hidden="true">·</span>
-      <a href="/updates/log.json">JSON</a>
-    </nav>
+    <header>
+      <nav class="nav" aria-label="Site">
+        <a href="/">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="/wheel/">Wheel</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="here" aria-current="page">Updates</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="/updates/log.json">JSON</a>
+      </nav>
+    </header>
 
+    <main id="content" tabindex="-1">
     <p class="kicker">Public product log</p>
-    <h1 id="content">TasteGraph updates</h1>
+    <h1>TasteGraph updates</h1>
     <p class="lede">
       What changed on the public site and decision wheel. Newest first.
-      Machine-readable twin: <a href="/updates/log.json" style="color:var(--gold)">log.json</a>.
+      Machine-readable twin: <a href="/updates/log.json">log.json</a>.
     </p>
 
     <p class="note">
@@ -201,9 +276,9 @@
         <h2>Wheel + grid ship: 23 wedges from 09-02 dump</h2>
         <p>
           Love dump (25 X posts + pentagi harness). Featured decision-wheel stills replaced.
-          <strong style="color:var(--ink)">23 examples</strong>, each with
+          <strong>23 examples</strong>, each with
           <code>credit</code> + <code>href</code>. Grid adds the new public-art stills.
-          <strong style="color:var(--ink)">Standing rule:</strong> dumps with more than 10 unique
+          <strong>Standing rule:</strong> dumps with more than 10 unique
           public links ship both wheel and grid same turn.
         </p>
         <ul>
@@ -233,9 +308,9 @@
         <p>
           Love dump from offline batch <code>tastegraph_update_08-18-2026.txt</code>
           (33 X posts + beUI motion catalog). Featured decision-wheel stills replaced.
-          <strong style="color:var(--ink)">23 examples</strong>, each with
+          <strong>23 examples</strong>, each with
           <code>credit</code> + <code>href</code>. Grid adds the new public-art stills.
-          <strong style="color:var(--ink)">Standing rule:</strong> dumps with more than 10 unique
+          <strong>Standing rule:</strong> dumps with more than 10 unique
           public links ship both wheel and grid same turn.
         </p>
         <ul>
@@ -263,10 +338,10 @@
         <h2>Wheel + grid ship: 23 wedges from ongoing.txt dump</h2>
         <p>
           Love dump from offline batch <code>ongoing.txt</code> (38 X posts + 2 craft sites).
-          Featured decision-wheel stills replaced. <strong style="color:var(--ink)">23 examples</strong>,
+          Featured decision-wheel stills replaced. <strong>23 examples</strong>,
           each with <code>credit</code> + <code>href</code>. Grid now
-          <strong style="color:var(--ink)">409 stills / 414 sources</strong>.
-          <strong style="color:var(--ink)">Standing rule:</strong> dumps with more than 10 unique
+          <strong>409 stills / 414 sources</strong>.
+          <strong>Standing rule:</strong> dumps with more than 10 unique
           public links ship both wheel and grid same turn.
         </p>
         <ul>
@@ -292,9 +367,9 @@
         <h2>Wheel + grid ship: 23 wedges from 08-10 dump</h2>
         <p>
           Featured decision-wheel stills replaced from the August 10 love dump peaks
-          (plus GalacticStones p0 megalith). <strong style="color:var(--ink)">23 examples</strong>,
+          (plus GalacticStones p0 megalith). <strong>23 examples</strong>,
           each with <code>credit</code> + <code>href</code>. Grid stays at 376 stills.
-          <strong style="color:var(--ink)">Standing rule:</strong> dumps with more than 10 unique
+          <strong>Standing rule:</strong> dumps with more than 10 unique
           public links ship both wheel and grid same turn.
         </p>
         <ul>
@@ -320,7 +395,7 @@
         <p>
           Offline love ingest from a 73-post public X dump
           (<code>tastegraph-dump-08-10-2026.md</code>).
-          Public <strong style="color:var(--ink)">Grid</strong> and contributing-sources
+          Public <strong>Grid</strong> and contributing-sources
           catalog expanded with original post links. Featured pie wedge stills unchanged
           (1.3.10 ship); unshipped peaks stay on the backlog for a later mass pie ship.
           Non-X signals noted: motionsites.ai, designengineer.tools, archive.org BARTKIRA.
@@ -346,7 +421,7 @@
         <h2>Mass pie wedge ship: 23 source-linked stills</h2>
         <p>
           Replaced every decision-wheel featured still with p0 backlog peaks and the
-          08-08 love dump. <strong style="color:var(--ink)">23 examples</strong>, each with
+          08-08 love dump. <strong>23 examples</strong>, each with
           <code>credit</code> + <code>href</code> to the original public post. Register
           weights unchanged (music 17% through fashion 7%).
         </p>
@@ -372,7 +447,7 @@
         <p>
           Offline love ingest from a 64-post public X dump
           (<code>tastegraph update 8-8-26.md</code>).
-          Public <strong style="color:var(--ink)">Grid</strong> and contributing-sources
+          Public <strong>Grid</strong> and contributing-sources
           catalog expanded with original post links. Featured pie wedge stills unchanged
           (unshipped peaks stay on the backlog for a later mass pie ship).
         </p>
@@ -397,7 +472,7 @@
         <h2>August 7 love dump: +108 sources, grid 237</h2>
         <p>
           Offline love ingest from a 108-post public X dump.
-          Public <strong style="color:var(--ink)">Grid</strong> and contributing-sources
+          Public <strong>Grid</strong> and contributing-sources
           catalog expanded with original post links. Featured pie wedge stills unchanged
           (unshipped peaks stay on the backlog for a later mass pie ship).
         </p>
@@ -421,9 +496,9 @@
         </div>
         <h2>Wheel + Grid: full ingest stills archive</h2>
         <p>
-          Secondary <strong style="color:var(--ink)">Grid</strong> view on the decision wheel
+          Secondary <strong>Grid</strong> view on the decision wheel
           lists every public-art still ingested into TasteGraph (compressed screenshots from
-          offline love batches). Toggle <strong style="color:var(--ink)">Wheel | Grid</strong>
+          offline love batches). Toggle <strong>Wheel | Grid</strong>
           in the top bar, filter by register, open the source post when known.
         </p>
         <ul>
@@ -445,9 +520,9 @@
         <h2>August 6 love dump pie refresh + full backlinks</h2>
         <p>
           Decision wheel refreshed from a 36-post public X love dump. Every featured still
-          ships with <strong style="color:var(--ink)">Source @handle</strong> and a post URL.
+          ships with <strong>Source @handle</strong> and a post URL.
           The contributing-sources catalog was rebuilt from the full offline evidence map
-          so the side panel lists <strong style="color:var(--ink)">every backlink</strong>, not only wedge stills.
+          so the side panel lists <strong>every backlink</strong>, not only wedge stills.
         </p>
         <ul>
           <li>18 featured stills replaced with v136 cache-bust assets (all credit + href)</li>
@@ -468,7 +543,7 @@
         <h2>Full contributing sources catalog in wheel panel</h2>
         <p>
           Side panel now tracks every public art, image, video, or craft post that informed
-          TasteGraph. Two lists are <strong style="color:var(--ink)">collapsed by default</strong>:
+          TasteGraph. Two lists are <strong>collapsed by default</strong>:
           All contributing sources, and More sources for this register.
         </p>
         <ul>
@@ -493,7 +568,7 @@
           sacred tech objects, Star Samurai, RESPAWN void, Motoko cyber portrait,
           Kling 3 hero motion, UI8 portfolio physics, Framer shaders footer, and
           confidential-file secrecy chrome. Every still keeps a
-          <strong style="color:var(--ink)">Source @handle</strong> link.
+          <strong>Source @handle</strong> link.
         </p>
         <ul>
           <li>Myth-tech + speculative: sacred objects, Star Samurai, RESPAWN</li>
@@ -514,7 +589,7 @@
         <h2>Wheel refresh with real public stills + source links</h2>
         <p>
           Decision wheel examples rebuilt from public art, design, type, and UI posts.
-          Every non-synthetic still shows a <strong style="color:var(--ink)">Source @handle</strong>
+          Every non-synthetic still shows a <strong>Source @handle</strong>
           link to the original X post. Light reweight toward film-seed motion, speculative mythos,
           and pro UI craft.
         </p>
@@ -547,8 +622,9 @@
         </ul>
       </article>
     </div>
+    </main>
 
-    <footer>
+    <footer class="site-footer">
       <span>v1.3.16 | MIT</span>
       <a href="/">Home</a>
       <a href="/wheel/">Wheel</a>
