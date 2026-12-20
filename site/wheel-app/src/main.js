@@ -9,6 +9,7 @@ const panelEmpty = document.getElementById("panel-empty");
 const panelDetail = document.getElementById("panel-detail");
 const legendEl = document.getElementById("legend");
 const hintEl = document.getElementById("hint");
+const srStatus = document.getElementById("sr-status");
 
 /** @type {{ items?: Array<Record<string, unknown>>, count?: number } | null} */
 let contributingSources = null;
@@ -110,7 +111,10 @@ function fillLegend() {
     const li = document.createElement("li");
     li.dataset.index = String(i);
     const hex = `#${s.accent.toString(16).padStart(6, "0")}`;
-    li.innerHTML = `<span class="sw" style="background:${hex}"></span><span class="nm">${s.name}</span><span class="pc">${s.pct}%</span>`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.innerHTML = `<span class="sw" aria-hidden="true"></span><span class="nm">${s.name}</span><span class="pc">${s.pct}%</span>`;
+    btn.querySelector(".sw").style.background = hex;
     const activate = () => {
       // Lightbox owns the viewport  -  do not change the wedge/panel behind it
       // (arrows/Escape/orbit already gated; legend hover/focus was still live).
@@ -118,9 +122,9 @@ function fillLegend() {
       setActive(i);
     };
     li.addEventListener("mouseenter", activate);
-    li.addEventListener("focus", activate);
-    li.addEventListener("click", activate);
-    li.tabIndex = 0;
+    btn.addEventListener("focus", activate);
+    btn.addEventListener("click", activate);
+    li.appendChild(btn);
     legendEl.appendChild(li);
   });
 }
@@ -184,13 +188,21 @@ function setPanel(slice) {
       cap.appendChild(cr);
     }
     fig.append(img, cap);
-    fig.addEventListener("click", () =>
+    fig.tabIndex = 0;
+    const open = () =>
       openLightbox(src, ex.caption, {
         title: ex.caption,
         credit: ex.credit,
         href: ex.href,
-      })
-    );
+      });
+    fig.addEventListener("click", open);
+    fig.addEventListener("keydown", (e) => {
+      if (e.target !== fig) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open();
+      }
+    });
     const reflowHero = () => {
       const ready = [...gal.querySelectorAll("figure.is-ready")];
       ready.forEach((f, i) => f.classList.toggle("is-hero", i === 0));
@@ -218,7 +230,9 @@ function setPanel(slice) {
   renderRegisterSources(slice.id);
 
   [...legendEl.children].forEach((li) => {
-    li.classList.toggle("is-active", Number(li.dataset.index) === SLICES.indexOf(slice));
+    const on = Number(li.dataset.index) === SLICES.indexOf(slice);
+    li.classList.toggle("is-active", on);
+    li.querySelector("button")?.setAttribute("aria-pressed", on ? "true" : "false");
   });
 }
 
@@ -253,11 +267,19 @@ const lbHandle = lb.querySelector(".lb-handle");
 const lbSource = lb.querySelector(".lb-source");
 const lbSourceMuted = lb.querySelector(".lb-source-muted");
 const lbKicker = lb.querySelector(".lb-kicker");
+const lbClose = lb.querySelector(".lightbox-close");
+const appEl = document.getElementById("app");
+/** Element that had focus before the lightbox opened. */
+let lbReturnFocus = null;
 
 function closeLightbox() {
+  if (!lb.classList.contains("is-open")) return;
   lb.classList.remove("is-open");
   lbSource.removeAttribute("href");
   document.body.style.overflow = "";
+  if (appEl) appEl.inert = false;
+  if (lbReturnFocus && lbReturnFocus.isConnected) lbReturnFocus.focus({ preventScroll: true });
+  lbReturnFocus = null;
   // Resume orbit / drag only if still on the wheel and motion is allowed.
   if (typeof controls !== "undefined" && controls) {
     const onWheel = viewMode === "wheel";
@@ -336,8 +358,14 @@ function openLightbox(src, alt, meta = null) {
     }
   }
 
+  if (!lb.classList.contains("is-open")) {
+    lbReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  }
   lb.classList.add("is-open");
   document.body.style.overflow = "hidden";
+  // The page behind the preview cannot be focused or read while it is open.
+  if (appEl) appEl.inert = true;
+  lbClose.focus({ preventScroll: true });
   // Keep the pie still while the modal owns the viewport (≠ Escape/arrows/scroll).
   // Also disable OrbitControls drag/zoom so the wedge cannot move behind the modal.
   if (typeof controls !== "undefined" && controls) {
@@ -346,10 +374,28 @@ function openLightbox(src, alt, meta = null) {
   }
 }
 window.addEventListener("keydown", (e) => {
+  if (!lb.classList.contains("is-open")) return;
   // Stop other window key handlers (wheel Escape resets Myth-tech) while open.
-  if (e.key === "Escape" && lb.classList.contains("is-open")) {
+  if (e.key === "Escape") {
     e.stopImmediatePropagation();
     closeLightbox();
+    return;
+  }
+  // Keep Tab inside the preview.
+  if (e.key === "Tab") {
+    const stops = [lbClose, lbSource].filter((el) => !el.hidden && (el === lbClose || el.hasAttribute("href")));
+    const first = stops[0];
+    const last = stops[stops.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    } else if (!stops.includes(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
   }
 });
 
@@ -527,6 +573,8 @@ function renderIngestGrid() {
       });
     fig.addEventListener("click", open);
     fig.addEventListener("keydown", (e) => {
+      // Enter on the Source link inside the tile should follow the link.
+      if (e.target !== fig) return;
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         open();
@@ -574,11 +622,11 @@ function setViewMode(mode, { pushUrl = true } = {}) {
   }
   if (wheelBtn) {
     wheelBtn.classList.toggle("is-active", !isGrid);
-    wheelBtn.setAttribute("aria-selected", !isGrid ? "true" : "false");
+    wheelBtn.setAttribute("aria-pressed", !isGrid ? "true" : "false");
   }
   if (gridBtn) {
     gridBtn.classList.toggle("is-active", isGrid);
-    gridBtn.setAttribute("aria-selected", isGrid ? "true" : "false");
+    gridBtn.setAttribute("aria-pressed", isGrid ? "true" : "false");
   }
   if (hintEl) {
     hintEl.textContent = isGrid
@@ -1033,6 +1081,14 @@ shadowDisc.rotation.x = -Math.PI / 2;
 shadowDisc.position.y = 0.02;
 pie.add(shadowDisc);
 
+/** Label text color: the wedge rim color, unless it is too dark to read on the dark plate. */
+function labelInk(color) {
+  const n = Number(color);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  const luma = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  return luma < 0.35 ? "#ece6da" : `#${n.toString(16).padStart(6, "0")}`;
+}
+
 function makeLabelSprite(title, sub, color) {
   const c = document.createElement("canvas");
   c.width = 512;
@@ -1048,7 +1104,7 @@ function makeLabelSprite(title, sub, color) {
   ctx.lineWidth = 3;
   ctx.stroke();
   ctx.globalAlpha = 1;
-  ctx.fillStyle = `#${Number(color).toString(16).padStart(6, "0")}`;
+  ctx.fillStyle = labelInk(color);
   ctx.font = "700 44px Satoshi, Segoe UI, system-ui, sans-serif";
   ctx.textAlign = "center";
   ctx.fillText(title, 256, 120);
@@ -1078,6 +1134,7 @@ function roundRect(ctx, x, y, w, h, r) {
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2(2, 2); // offscreen default
 let activeIndex = -1;
+let announcedIndex = -1;
 let overCanvas = false;
 
 function setActive(index) {
@@ -1100,6 +1157,10 @@ function setActive(index) {
         ? `${SLICES[index].name} - ${SLICES[index].pct}%`
         : "Drag to orbit - Scroll to zoom - Hover a slice";
   }
+  if (srStatus && index >= 0 && index !== announcedIndex) {
+    srStatus.textContent = `${SLICES[index].name}, ${SLICES[index].pct} percent`;
+  }
+  announcedIndex = index;
 }
 
 function onPointerMove(event) {
@@ -1200,15 +1261,28 @@ function startWheelLoop() {
 
 // Keyboard: cycle slices (wheel mode only). Ignore while lightbox is open
 // so arrows do not change the wedge behind the modal (Escape already gated).
+function stepRegister(delta) {
+  setActive((activeIndex + delta + SLICES.length) % SLICES.length);
+}
+document.getElementById("reg-prev")?.addEventListener("click", () => stepRegister(-1));
+document.getElementById("reg-next")?.addEventListener("click", () => stepRegister(1));
+
 window.addEventListener("keydown", (e) => {
   if (viewMode !== "wheel") return;
   if (lb.classList.contains("is-open")) return;
+  // Leave browser shortcuts alone (Alt+Left is Back, and so on).
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const target = e.target instanceof Element ? e.target : null;
+  if (target?.closest("input, textarea, select, [contenteditable]")) return;
+  // Up and Down keep scrolling the source lists and, on small screens, the page.
+  const vertical = e.key === "ArrowDown" || e.key === "ArrowUp";
+  if (vertical && (target?.closest(".sources-fold") || window.matchMedia("(max-width: 960px)").matches)) return;
   if (e.key === "ArrowRight" || e.key === "ArrowDown") {
     e.preventDefault();
-    setActive((activeIndex + 1 + SLICES.length) % SLICES.length);
+    stepRegister(1);
   } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
     e.preventDefault();
-    setActive((activeIndex - 1 + SLICES.length) % SLICES.length);
+    stepRegister(-1);
   } else if (e.key === "Escape") {
     // re-focus Myth-tech (Kali default)
     setActive(1);

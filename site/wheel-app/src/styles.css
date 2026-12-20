@@ -9,9 +9,16 @@
   --gold-dim: rgba(212, 168, 90, 0.18);
   --line: #1e212b;
   --shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  --focus: #f0e0b8;
+  --display: "Clash Display", "Satoshi", system-ui, sans-serif;
+  color-scheme: dark;
   font-family: "Satoshi", system-ui, sans-serif;
   color: var(--ink);
   background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 * {
@@ -25,6 +32,68 @@ body,
 #app {
   min-height: 100%;
   height: 100%;
+}
+
+::selection {
+  background: rgba(212, 168, 90, 0.34);
+  color: #fff;
+}
+
+/* One focus ring for every control. Rules further down only adjust its shape. */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  z-index: 60;
+  padding: 8px 12px;
+  background: var(--gold);
+  color: #12100a;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  border-radius: 8px;
+  transform: translateY(-160%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.noscript-note {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  z-index: 45;
+  transform: translateX(-50%);
+  width: min(420px, calc(100% - 32px));
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--panel-border);
+  background: #12141a;
+  color: var(--ink);
+  font-size: 14px;
+  text-align: center;
+}
+
+.noscript-note a {
+  color: var(--gold);
 }
 
 body {
@@ -109,6 +178,7 @@ body {
 .home {
   display: block;
   text-decoration: none;
+  border-radius: 12px;
 }
 
 .mark {
@@ -116,20 +186,7 @@ body {
   height: 42px;
   border-radius: 12px;
   display: block;
-  background:
-    radial-gradient(circle at 50% 50%, #e8d9b0 0 18%, transparent 19%),
-    conic-gradient(from 200deg, #d4a85a, #7eb8c4, #5f9a72, #d4a85a);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  position: relative;
-}
-
-.mark::after {
-  content: "";
-  position: absolute;
-  inset: 9px;
-  border-radius: 8px;
-  background: #0b0c0f;
-  box-shadow: 0 0 0 1px rgba(212, 168, 90, 0.35);
+  box-shadow: 0 0 0 1px rgba(212, 168, 90, 0.28);
 }
 
 .kicker {
@@ -142,10 +199,11 @@ body {
 }
 
 h1 {
-  font-family: "Clash Display", "Satoshi", sans-serif;
+  font-family: var(--display);
   font-size: clamp(22px, 2.4vw, 28px);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  word-spacing: 0.06em;
 }
 
 .nav {
@@ -158,9 +216,9 @@ h1 {
   color: var(--muted);
   text-decoration: none;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   border-bottom: 1px solid transparent;
-  padding-bottom: 2px;
+  padding: 6px 0 4px;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -169,10 +227,8 @@ h1 {
   border-color: var(--gold-dim);
 }
 
-.home:focus-visible,
 .nav a:focus-visible,
 .foot a:focus-visible {
-  outline: 2px solid #f0e0b8;
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -220,16 +276,24 @@ h1 {
   box-shadow: 0 0 0 1px rgba(212, 168, 90, 0.35);
 }
 
-.view-btn:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
 
 .hint {
   color: var(--muted);
   font-size: 12px;
   text-align: right;
   max-width: 280px;
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+  min-width: 0;
+}
+
+.stages:focus {
+  outline: none;
 }
 
 .stage {
@@ -268,10 +332,11 @@ h1 {
 }
 
 .grid-heading {
-  font-family: "Clash Display", sans-serif;
+  font-family: var(--display);
   font-size: 22px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  line-height: 1.2;
+  word-spacing: 0.06em;
   margin: 0 0 6px;
 }
 
@@ -332,10 +397,6 @@ h1 {
   border-color: transparent;
 }
 
-.grid-filter:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
 
 .ingest-grid {
   flex: 1;
@@ -344,6 +405,9 @@ h1 {
   padding: 16px 20px 28px;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  /* Without this the rows shrink to share the visible height and the
+     square tiles overlap each other. */
+  grid-auto-rows: max-content;
   gap: 10px;
   align-content: start;
 }
@@ -375,6 +439,11 @@ h1 {
   transform: translateY(-2px);
   border-color: rgba(212, 168, 90, 0.45);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+.ingest-card:focus-visible,
+.gallery figure:focus-visible {
+  outline-offset: 2px;
 }
 
 .ingest-card img {
@@ -429,7 +498,11 @@ h1 {
 .ingest-card .cap-source:focus-visible {
   color: #fff4d6;
   text-decoration: underline;
-  outline: none;
+}
+
+.cap-source:focus-visible {
+  outline-offset: 1px;
+  border-radius: 2px;
 }
 
 .ingest-card .cap-badge {
@@ -526,10 +599,10 @@ body.is-grid-view #app {
 }
 
 .panel h2 {
-  font-family: "Clash Display", sans-serif;
+  font-family: var(--display);
   font-size: 26px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  word-spacing: 0.06em;
   margin-bottom: 12px;
   line-height: 1.15;
 }
@@ -576,7 +649,12 @@ kbd {
   margin-top: 4px;
 }
 
-.legend li {
+.legend button {
+  appearance: none;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
   display: grid;
   grid-template-columns: 14px 1fr auto;
   gap: 10px;
@@ -589,13 +667,12 @@ kbd {
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
-.legend li:hover,
-.legend li.is-active,
-.legend li:focus-visible {
+.legend button:hover,
+.legend li.is-active button,
+.legend button:focus-visible {
   border-color: var(--gold-dim);
   background: rgba(212, 168, 90, 0.07);
   transform: translateX(2px);
-  outline: none;
 }
 
 .legend .sw {
@@ -618,19 +695,49 @@ kbd {
 
 .detail-head {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto 1fr auto;
   gap: 14px;
   align-items: start;
   margin-bottom: 10px;
 }
 
+.stepper {
+  display: flex;
+  gap: 6px;
+}
+
+.step-btn {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--panel-border);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.step-btn:hover {
+  color: var(--gold);
+  border-color: var(--gold-dim);
+  background: rgba(212, 168, 90, 0.07);
+}
+
+.step-btn:active {
+  transform: scale(0.96);
+}
+
 .pct {
-  font-family: "Clash Display", sans-serif;
+  font-family: var(--display);
   font-size: 34px;
   font-weight: 600;
   color: var(--gold);
   line-height: 1;
   min-width: 72px;
+  font-variant-numeric: tabular-nums;
 }
 
 .meta-row {
@@ -757,7 +864,6 @@ kbd {
 .gallery figcaption .cap-source:focus-visible {
   color: #fff4d6;
   text-decoration: underline;
-  outline: none;
 }
 
 .gallery figcaption .cap-source.muted {
@@ -822,6 +928,11 @@ kbd {
   background: rgba(212, 168, 90, 0.06);
 }
 
+.sources-fold > summary:focus-visible {
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
 .sources-count {
   font-size: 11px;
   font-weight: 700;
@@ -870,7 +981,10 @@ kbd {
 .sources-list a:focus-visible {
   background: rgba(212, 168, 90, 0.08);
   border-color: rgba(212, 168, 90, 0.28);
-  outline: none;
+}
+
+.sources-list a:focus-visible {
+  outline-offset: -2px;
 }
 
 .sources-list .s-handle {
@@ -926,13 +1040,16 @@ kbd {
   place-items: center;
   padding: 28px 20px 36px;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
 }
 
 .lightbox.is-open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
+  transition: opacity 0.2s ease;
 }
 
 .lightbox-stage {
@@ -952,6 +1069,9 @@ kbd {
 .lightbox-stage img {
   display: block;
   width: 100%;
+  /* The picture gives up height first so the credit row is never cut off. */
+  flex: 0 1 auto;
+  min-height: 0;
   max-height: min(72vh, 760px);
   object-fit: contain;
   background:
@@ -964,6 +1084,7 @@ kbd {
   align-items: center;
   justify-content: space-between;
   gap: 14px 18px;
+  flex: 0 0 auto;
   flex-wrap: wrap;
   padding: 14px 16px 15px;
   border-top: 1px solid rgba(212, 168, 90, 0.18);
@@ -1037,7 +1158,10 @@ kbd {
   transform: translateY(-1px);
   filter: brightness(1.04);
   box-shadow: 0 10px 28px rgba(212, 168, 90, 0.32);
-  outline: none;
+}
+
+.lb-source:focus-visible {
+  outline-offset: 3px;
 }
 
 .lb-source[hidden] {
@@ -1073,11 +1197,12 @@ kbd {
   border: 1px solid var(--panel-border);
   color: var(--ink);
   border-radius: 999px;
-  padding: 8px 14px;
+  min-height: 40px;
+  padding: 8px 16px;
   cursor: pointer;
   font: inherit;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   transition: border-color 0.15s ease, color 0.15s ease;
@@ -1087,7 +1212,6 @@ kbd {
 .lightbox-close:focus-visible {
   border-color: rgba(212, 168, 90, 0.45);
   color: var(--gold);
-  outline: none;
 }
 
 @media (max-width: 640px) {
@@ -1107,6 +1231,11 @@ kbd {
   .lightbox-credit {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  /* In a column the 200px basis would become a fixed height. */
+  .lb-credit-text {
+    flex: 0 0 auto;
   }
 
   .lb-source {
@@ -1198,14 +1327,36 @@ kbd {
 
   .nav {
     margin-left: 0;
+    gap: 18px;
+  }
+
+  /* Larger touch targets */
+  .nav a {
+    padding: 10px 0 8px;
+  }
+
+  .view-btn {
+    padding: 11px 18px;
+  }
+
+  .grid-filter {
+    padding: 9px 13px;
+  }
+
+  .step-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .lightbox-close {
+    min-height: 44px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel-inner,
-  .gallery figure,
-  .legend li,
-  .boot-mark {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
   }

@@ -78,8 +78,8 @@ Then `npm run build` and copy `dist/*` into `../public/wheel/`.
 ## Features
 
 - Exact slice angles (sum 360 deg)
-- Hover / legend focus lifts a wedge
+- Hover lifts a wedge; previous / next buttons and the left / right arrow keys step through registers
 - Detail panel with meaning + example stills + **source links**
 - **Grid view** of the full ingest still archive (filter by register)
 - Orbit drag, zoom, slow auto-spin (respects reduced motion)
-- Lightbox for examples
+- Lightbox for examples (opens from the keyboard, holds focus while open, closes with Esc)
