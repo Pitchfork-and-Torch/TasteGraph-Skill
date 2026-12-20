@@ -1,8 +1,18 @@
+# Security headers for every response.
+#
+# Content-Security-Policy notes:
+# - script-src and connect-src allow Cloudflare Web Analytics
+#   (static.cloudflareinsights.com serves the beacon, cloudflareinsights.com
+#   receives it) and the visit counter on hits.jonbailey.xyz.
+# - style-src and font-src allow the Fontshare stylesheet and font files.
+# - Inline scripts are not allowed. Page scripts live in /js/ and /wheel/assets/.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
-  Permissions-Policy: interest-cohort=()
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), browsing-topics=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://hits.jonbailey.xyz; style-src 'self' 'unsafe-inline' https://api.fontshare.com; font-src 'self' https://cdn.fontshare.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com https://hits.jonbailey.xyz; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 /og.jpg
   Cache-Control: public, max-age=86400
@@ -14,6 +24,25 @@
 /share-card.jpg
   Cache-Control: public, max-age=86400
 
+/favicon.ico
+  Cache-Control: public, max-age=86400
+
+/favicon.png
+  Cache-Control: public, max-age=86400
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400
+
+/icon-192.png
+  Cache-Control: public, max-age=86400
+
+/icon-512.png
+  Cache-Control: public, max-age=86400
+
+/site.webmanifest
+  Cache-Control: public, max-age=3600
+  Content-Type: application/manifest+json; charset=utf-8
+
 /llms.txt
   Cache-Control: public, max-age=3600
   Content-Type: text/plain; charset=utf-8
@@ -24,8 +53,9 @@
 /sitemap.xml
   Cache-Control: public, max-age=3600
 
+# Vite gives these files a content hash in the name, so they can be cached for good.
 /wheel/assets/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=31536000, immutable
 
 /wheel/examples/*
   Cache-Control: public, max-age=3600
