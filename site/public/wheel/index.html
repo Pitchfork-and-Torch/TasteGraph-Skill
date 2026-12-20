@@ -9,11 +9,17 @@
       content="Interactive 3D TasteGraph decision wheel plus full ingest stills grid. Switch views to explore registers or every public-art still."
     />
     <meta name="theme-color" content="#0a0b10" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://tastegraph.jonbailey.xyz/wheel/" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <!-- site-root favicon; works when deployed under /wheel/ -->
+    <!-- Icons live at the site root; the wheel is deployed under /wheel/. -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TasteGraph" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="TasteGraph Wheel" />
     <meta
       property="og:description"
@@ -27,6 +33,8 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="TasteGraph gold constellation mark on charcoal" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@suddenlyjon" />
+    <meta name="twitter:creator" content="@suddenlyjon" />
     <meta name="twitter:title" content="TasteGraph Wheel" />
     <meta
       name="twitter:description"
@@ -35,58 +43,60 @@
     <meta name="twitter:image" content="https://tastegraph.jonbailey.xyz/og.jpg?v=1.3.16" />
     <meta name="twitter:image:alt" content="TasteGraph gold constellation mark on charcoal" />
     <link rel="preconnect" href="https://api.fontshare.com" />
-    <link
-      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&f[]=clash-display@500,600,700&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="/wheel/assets/index-B1pxvicL.js"></script>
-    <link rel="stylesheet" crossorigin href="/wheel/assets/index-BNsQdq4c.css">
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <!-- One family per request: a combined request only returns the first family. -->
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/wheel/assets/index-CNUAmYIs.js"></script>
+    <link rel="stylesheet" crossorigin href="/wheel/assets/index-Bc8AOGjC.css">
   </head>
   <body>
+    <a class="skip" href="#content">Skip to content</a>
     <div id="boot" aria-hidden="true">
       <div class="boot-inner">
         <div class="boot-mark"></div>
         <p>Loading wheel</p>
       </div>
     </div>
+    <noscript>
+      <p class="noscript-note">
+        The interactive wheel needs JavaScript. <a href="/">Back to the home page</a>
+      </p>
+    </noscript>
 
     <div id="app">
       <header class="topbar">
         <div class="brand">
-          <a class="home" href="/" title="TasteGraph home" aria-label="TasteGraph home">
-            <span class="mark" aria-hidden="true"></span>
+          <a class="home" href="/" aria-label="TasteGraph home">
+            <img class="mark" src="/apple-touch-icon.png" width="42" height="42" alt="" />
           </a>
           <div>
             <p class="kicker">TasteGraph · decision weight</p>
             <h1>Interactive wheel</h1>
           </div>
         </div>
-        <nav class="nav">
+        <nav class="nav" aria-label="Site">
           <a href="/">Home</a>
           <a href="/updates/">Updates</a>
           <a href="https://github.com/Pitchfork-and-Torch/TasteGraph-Skill" rel="noopener">GitHub</a>
         </nav>
         <div class="topbar-end">
-          <div class="view-toggle" role="tablist" aria-label="TasteGraph view mode">
+          <div class="view-toggle" role="group" aria-label="View">
             <button
               type="button"
               class="view-btn is-active"
-              role="tab"
               id="view-wheel"
               data-view="wheel"
-              aria-selected="true"
-              aria-controls="stage-wheel"
+              aria-pressed="true"
             >
               Wheel
             </button>
             <button
               type="button"
               class="view-btn"
-              role="tab"
               id="view-grid"
               data-view="grid"
-              aria-selected="false"
-              aria-controls="stage-grid"
+              aria-pressed="false"
             >
               Grid
             </button>
@@ -95,14 +105,16 @@
         </div>
       </header>
 
-      <main class="stage" id="stage-wheel" data-stage="wheel">
+      <main class="stages" id="content" tabindex="-1">
+      <p class="sr-only" id="sr-status" role="status"></p>
+      <div class="stage" id="stage-wheel" data-stage="wheel">
         <div
           id="canvas-host"
           role="img"
-          aria-label="Interactive three-dimensional TasteGraph pie chart. Use the legend to select registers."
+          aria-label="Interactive three-dimensional TasteGraph pie chart. Use the previous and next register buttons, or the left and right arrow keys, to change the register."
         ></div>
 
-        <aside class="panel" id="panel" aria-live="polite">
+        <aside class="panel" id="panel" aria-label="Register details">
           <div class="panel-inner" id="panel-empty">
             <p class="panel-kicker">Explore</p>
             <h2>Hover a slice</h2>
@@ -114,7 +126,7 @@
               One signature object or moment. Register-true density. Zero effect soup. Graph 1.3.16
               wheel + full ingest grid. Default slice: Myth-tech (sacred tech + Star Samurai).
             </p>
-            <ul class="legend" id="legend"></ul>
+            <ul class="legend" id="legend" role="list" aria-label="Registers"></ul>
             <details class="sources-fold" id="all-sources-fold">
               <summary>
                 All contributing sources
@@ -136,6 +148,18 @@
                 <p class="panel-kicker" id="d-kicker"></p>
                 <h2 id="d-title"></h2>
               </div>
+              <div class="stepper" role="group" aria-label="Change register">
+                <button type="button" class="step-btn" id="reg-prev" aria-label="Previous register">
+                  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <button type="button" class="step-btn" id="reg-next" aria-label="Next register">
+                  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                    <path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
             </div>
             <p class="panel-body" id="d-body"></p>
             <div class="meta-row">
@@ -154,7 +178,7 @@
             <p class="panel-note" id="d-note"></p>
           </div>
         </aside>
-      </main>
+      </div>
 
       <section
         class="stage-grid is-hidden"
@@ -178,12 +202,13 @@
         </div>
         <div class="ingest-grid" id="ingest-grid"></div>
       </section>
+      </main>
 
       <footer class="foot">
         <span id="foot-primary">Exact arcs · sum 100% = 360°</span>
         <a href="/wheel/contributing-sources.json">All source links (JSON)</a>
         <span>v1.3.16 | local-first | MIT</span>
       </footer>
-    </div>
+    </div>
   </body>
 </html>
